@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Odisea | El Viaje Épico de Homero</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cinzel (Clásica/Épica) e Inter (Lectura limpia) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- FontAwesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        epic: ['Cinzel', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        aegean: {
+                            950: '#040d1a',
+                            900: '#0a192f',
+                            800: '#112240',
+                            700: '#1d3557',
+                        },
+                        gold: {
+                            400: '#f3d06b',
+                            500: '#d4af37',
+                            600: '#aa8c2c',
+                        },
+                        parchment: '#f4ecd8'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-aegean-950 text-slate-200 font-sans antialiased selection:bg-gold-500 selection:text-aegean-950">
+
+    <!-- Barra de Navegación -->
+    <nav class="fixed w-full z-50 bg-aegean-950/90 backdrop-blur-md border-b border-gold-500/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-full border-2 border-gold-500 flex items-center justify-center text-gold-500 group-hover:bg-gold-500 group-hover:text-aegean-950 transition-all">
+                        <i class="fa-solid fa-ship text-lg"></i>
+                    </div>
+                    <span class="font-epic text-xl sm:text-2xl font-bold tracking-wider text-gold-400">LA ODISEA</span>
+                </a>
+
+                <!-- Enlaces Desktop -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#sinopsis" class="text-sm font-medium text-slate-300 hover:text-gold-400 transition-colors uppercase tracking-widest">La Obra</a>
+                    <a href="#mapa" class="text-sm font-medium text-slate-300 hover:text-gold-400 transition-colors uppercase tracking-widest">Ruta del Viaje</a>
+                    <a href="#personajes" class="text-sm font-medium text-slate-300 hover:text-gold-400 transition-colors uppercase tracking-widest">Personajes</a>
+                    <a href="#estructura" class="text-sm font-medium text-slate-300 hover:text-gold-400 transition-colors uppercase tracking-widest">Cantos</a>
+                </div>
+
+                <!-- Botón Menú Móvil -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-gold-400 hover:text-white p-2 rounded-lg focus:outline-none">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menú Móvil Desplegable -->
+        <div id="mobile-menu" class="hidden md:hidden bg-aegean-900 border-b border-gold-500/20 px-4 pt-2 pb-6 space-y-3">
+            <a href="#sinopsis" class="block py-2 text-base font-medium text-slate-200 hover:text-gold-400">La Obra</a>
+            <a href="#mapa" class="block py-2 text-base font-medium text-slate-200 hover:text-gold-400">Ruta del Viaje</a>
+            <a href="#personajes" class="block py-2 text-base font-medium text-slate-200 hover:text-gold-400">Personajes</a>
+            <a href="#estructura" class="block py-2 text-base font-medium text-slate-200 hover:text-gold-400">Cantos</a>
+        </div>
+    </nav>
+
+    <!-- Sección Hero -->
+    <header class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
+        <!-- Fondo decorativo con gradiente y patrón sutil -->
+        <div class="absolute inset-0 bg-gradient-to-b from-aegean-900 via-aegean-950 to-aegean-950 z-0"></div>
+        <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#d4af37_1px,transparent_1px)] [background-size:32px_32px] z-0"></div>
+        
+        <!-- Ornamento central -->
+        <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="text-gold-500 font-epic tracking-[0.3em] text-xs sm:text-sm uppercase mb-4">Poema Épico de Homero • Siglo VIII a.C.</p>
+            <h1 class="font-epic text-4xl sm:text-6xl md:text-7xl font-black text-white tracking-tight mb-6 leading-tight">
+                EL REGRESO A <span class="text-transparent bg-clip-text bg-gradient-to-r from-gold-400 via-gold-500 to-amber-600">ÍTACA</span>
+            </h1>
+            <blockquote class="max-w-2xl mx-auto text-slate-300 italic text-base sm:text-xl font-light mb-10 border-l-2 border-gold-500 pl-4 text-left sm:text-center sm:border-l-0">
+                "Háblame, Musa, de aquel varón de multiforme ingenio que, después de destruir la sacra ciudad de Troya, anduvo peregrinando larguísimo tiempo..."
+            </blockquote>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#mapa" class="w-full sm:w-auto px-8 py-4 bg-gold-500 hover:bg-gold-400 text-aegean-950 font-epic font-bold rounded-xl transition-all shadow-lg shadow-gold-500/20 flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-compass"></i> Explorar la Travesía
+                </a>
+                <a href="#personajes" class="w-full sm:w-auto px-8 py-4 bg-aegean-800/80 hover:bg-aegean-700 text-gold-400 border border-gold-500/30 font-epic font-semibold rounded-xl transition-all flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-users"></i> Conocer a los Héroes
+                </a>
+            </div>
+        </div>
+
+        <!-- Indicador de scroll -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce text-gold-500/70">
+            <i class="fa-solid fa-chevron-down text-2xl"></i>
+        </div>
+    </header>
+
+    <!-- Sección Sinopsis y Datos Clave -->
+    <section id="sinopsis" class="py-20 bg-aegean-950 relative border-t border-gold-500/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/10 border border-gold-500/30 text-gold-400 text-xs font-epic tracking-widest uppercase">
+                        <i class="fa-solid fa-scroll"></i> Contexto Histórico y Literario
+                    </div>
+                    <h2 class="font-epic text-3xl sm:text-4xl font-bold text-white">Diez años de guerra, diez años de regreso</h2>
+                    <p class="text-slate-300 leading-relaxed text-base sm:text-lg">
+                        Compuesta en 24 cantos y más de 12.000 versos hexámetros, <strong>La Odisea</strong> es uno de los pilares fundamentales de la literatura occidental. A diferencia de <em>La Ilíada</em>, centrada en la cólera y la gloria bélica, esta obra exalta la astucia (<span class="text-gold-400 italic">metis</span>), la resiliencia y el anhelo por el hogar.
+                    </p>
+                    <p class="text-slate-400 leading-relaxed">
+                        Tras la caída de Troya, el rey Odiseo (Ulises en la tradición romana) desafía sin querer la ira del dios Poseidón al cegar a su hijo, el cíclope Polifemo. Condenado a vagar por el Mediterráneo, deberá superar monstruos marinos, hechiceras y el mismísimo Inframundo mientras su esposa Penélope y su hijo Telémaco resisten el acoso de los pretendientes en Ítaca.
+                    </p>
+                </div>
+
+                <!-- Tarjetas de Estadísticas -->
+                <div class="lg:col-span-5 grid grid-cols-2 gap-4">
+                    <div class="bg-aegean-900/80 border border-gold-500/20 p-6 rounded-2xl text-center hover:border-gold-500/50 transition-all">
+                        <div class="text-3xl sm:text-4xl font-epic font-bold text-gold-400 mb-2">24</div>
+                        <div class="text-xs sm:text-sm text-slate-400 uppercase tracking-wider">Cantos Épicos</div>
+                    </div>
+                    <div class="bg-aegean-900/80 border border-gold-500/20 p-6 rounded-2xl text-center hover:border-gold-500/50 transition-all">
+                        <div class="text-3xl sm:text-4xl font-epic font-bold text-gold-400 mb-2">10</div>
+                        <div class="text-xs sm:text-sm text-slate-400 uppercase tracking-wider">Años en el Mar</div>
+                    </div>
+                    <div class="bg-aegean-900/80 border border-gold-500/20 p-6 rounded-2xl text-center hover:border-gold-500/50 transition-all">
+                        <div class="text-3xl sm:text-4xl font-epic font-bold text-gold-400 mb-2">12.110</div>
+                        <div class="text-xs sm:text-sm text-slate-400 uppercase tracking-wider">Versos Hexámetros</div>
+                    </div>
+                    <div class="bg-aegean-900/80 border border-gold-500/20 p-6 rounded-2xl text-center hover:border-gold-500/50 transition-all">
+                        <div class="text-3xl sm:text-4xl font-epic font-bold text-gold-400 mb-2">108</div>
+                        <div class="text-xs sm:text-sm text-slate-400 uppercase tracking-wider">Pretendientes</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Interactiva: Mapa y Etapas del Viaje -->
+    <section id="mapa" class="py-20 bg-aegean-900 border-t border-gold-500/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-gold-500 font-epic text-xs tracking-widest uppercase">Cartografía Mítica</span>
+                <h2 class="font-epic text-3xl sm:text-4xl font-bold text-white mt-2 mb-4">Las Paradas de la Travesía</h2>
+                <p class="text-slate-400">Selecciona cada etapa en el mapa o en la lista para descubrir las pruebas que enfrentó Odiseo antes de pisar su patria.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Mapa SVG Interactivo del Mediterráneo Mítico -->
+                <div class="lg:col-span-7 bg-aegean-950 border border-gold-500/30 rounded-2xl p-4 sm:p-6 shadow-2xl relative overflow-hidden">
+                    <div class="flex justify-between items-center mb-4 border-b border-slate-800 pb-3">
+                        <span class="font-epic text-sm text-gold-400"><i class="fa-solid fa-map-location-dot mr-2"></i>Mar Mediterráneo (Nostos)</span>
+                        <span class="text-xs text-slate-500">Haz clic en los puntos dorados</span>
+                    </div>
+                    
+                    <!-- SVG Estilizado -->
+                    <div class="w-full aspect-[16/10] bg-[#061224] rounded-xl border border-slate-800 relative flex items-center justify-center overflow-hidden">
+                        <svg viewBox="0 0 800 500" class="w-full h-full select-none" id="odyssey-map">
+                            <!-- Cuadrícula náutica -->
+                            <g stroke="#1e293b" stroke-width="1" stroke-dasharray="4 4">
+                                <line x1="0" y1="125" x2="800" y2="125" />
+                                <line x1="0" y1="250" x2="800" y2="250" />
+                                <line x1="0" y1="375" x2="800" y2="375" />
+                                <line x1="200" y1="0" x2="200" y2="500" />
+                                <line x1="400" y1="0" x2="400" y2="500" />
+                                <line x1="600" y1="0" x2="600" y2="500" />
+                            </g>
+
+                            <!-- Siluetas abstractas de tierras (Grecia, Italia, Norte de África, Anatolia) -->
+                            <path d="M 650 80 L 780 80 L 780 260 L 630 250 L 610 180 Z" fill="#112240" stroke="#1d3557" stroke-width="2" /> <!-- Anatolia / Troya -->
+                            <path d="M 450 120 L 560 120 L 580 230 L 520 290 L 470 220 Z" fill="#112240" stroke="#1d3557" stroke-width="2" /> <!-- Grecia -->
+                            <path d="M 260 60 L 340 80 L 390 220 L 340 260 L 290 150 Z" fill="#112240" stroke="#1d3557" stroke-width="2" /> <!-- Italia -->
+                            <path d="M 50 380 L 750 390 L 780 480 L 20 480 Z" fill="#112240" stroke="#1d3557" stroke-width="2" /> <!-- Norte de África -->
+
+                            <!-- Ruta punteada del viaje -->
+                            <path d="M 635 160 Q 550 320 420 350 T 320 270 T 180 220 T 220 130 T 355 245 T 140 160 T 450 190 T 495 235" 
+                                  fill="none" stroke="#d4af37" stroke-width="2.5" stroke-dasharray="6 6" opacity="0.6" />
+
+                            <!-- Rosa de los vientos decorativa -->
+                            <g transform="translate(80, 80)" opacity="0.4">
+                                <circle cx="0" cy="0" r="30" fill="none" stroke="#d4af37" stroke-width="1"/>
+                                <polygon points="0,-38 6,-6 38,0 6,6 0,38 -6,6 -38,0 -6,-6" fill="#d4af37"/>
+                                <text x="0" y="-42" text-anchor="middle" fill="#d4af37" font-size="10" font-family="Cinzel">N</text>
+                            </g>
+
+                            <!-- Puntos Interactivos (Se generan/controlan via JS) -->
+                            <g id="map-nodes"></g>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Panel de Información de la Etapa Seleccionada -->
+                <div class="lg:col-span-5 flex flex-col gap-4">
+                    <!-- Selector rápido de botones -->
+                    <div id="stage-buttons" class="flex flex-wrap gap-2">
+                        <!-- Botones generados por JS -->
+                    </div>
+
+                    <!-- Tarjeta de detalle -->
+                    <div id="stage-card" class="bg-aegean-950 border border-gold-500/40 rounded-2xl p-6 sm:p-8 shadow-xl transition-all">
+                        <div class="flex items-center justify-between mb-3">
+                            <span id="stage-number" class="px-3 py-1 bg-gold-500/20 text-gold-400 rounded-lg text-xs font-epic font-bold">ETAPA 1</span>
+                            <span id="stage-canto" class="text-xs text-slate-400 font-medium">Canto IX</span>
+                        </div>
+                        <h3 id="stage-title" class="font-epic text-2xl sm:text-3xl font-bold text-white mb-2">Troya y los Cícones</h3>
+                        <p id="stage-subtitle" class="text-gold-400 text-sm mb-4 italic">El inicio del retorno</p>
+                        <p id="stage-desc" class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
+                            Tras diez años de asedio y la estratagema del caballo de madera, Odiseo zarpa con doce naves rumbo a Ítaca. Su primera parada en Ismaro, tierra de los cícones, termina en una emboscada por la codicia de sus hombres al saquear la ciudad.
+                        </p>
+                        <div class="pt-4 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+                            <span><i class="fa-solid fa-skull-crossbones text-gold-500 mr-1"></i> Peligro: <strong id="stage-danger" class="text-slate-200">Guerreros Cícones</strong></span>
+                            <div class="flex gap-2">
+                                <button id="prev-stage" class="p-2 rounded-lg bg-aegean-900 hover:bg-gold-500 hover:text-aegean-950 text-gold-400 transition-colors" title="Anterior">
+                                    <i class="fa-solid fa-arrow-left"></i>
+                                </button>
+                                <button id="next-stage" class="p-2 rounded-lg bg-aegean-900 hover:bg-gold-500 hover:text-aegean-950 text-gold-400 transition-colors" title="Siguiente">
+                                    <i class="fa-solid fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Personajes con Filtros -->
+    <section id="personajes" class="py-20 bg-aegean-950 border-t border-gold-500/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                <div>
+                    <span class="text-gold-500 font-epic text-xs tracking-widest uppercase">Dramatis Personae</span>
+                    <h2 class="font-epic text-3xl sm:text-4xl font-bold text-white mt-2">Mortales, Dioses y Monstruos</h2>
+                </div>
+                
+                <!-- Filtros por categoría -->
+                <div class="flex flex-wrap gap-2" id="character-filters">
+                    <button data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-xs font-epic font-bold bg-gold-500 text-aegean-950 transition-all">Todos</button>
+                    <button data-filter="mortal" class="filter-btn px-4 py-2 rounded-xl text-xs font-epic font-bold bg-aegean-900 text-slate-300 border border-slate-700 hover:border-gold-500/50 transition-all">Mortales</button>
+                    <button data-filter="deidad" class="filter-btn px-4 py-2 rounded-xl text-xs font-epic font-bold bg-aegean-900 text-slate-300 border border-slate-700 hover:border-gold-500/50 transition-all">Deidades</button>
+                    <button data-filter="criatura" class="filter-btn px-4 py-2 rounded-xl text-xs font-epic font-bold bg-aegean-900 text-slate-300 border border-slate-700 hover:border-gold-500/50 transition-all">Criaturas</button>
+                </div>
+            </div>
+
+            <!-- Grid de Personajes -->
+            <div id="characters-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Tarjetas renderizadas mediante JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Estructura de la Obra (Los 3 Bloques) -->
+    <section id="estructura" class="py-20 bg-aegean-900 border-t border-gold-500/10">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-14">
+                <span class="text-gold-500 font-epic text-xs tracking-widest uppercase">Arquitectura Narrativa</span>
+                <h2 class="font-epic text-3xl sm:text-4xl font-bold text-white mt-2">Los Tres Pilares del Poema</h2>
+            </div>
+
+            <div class="space-y-6">
+                <!-- Bloque 1 -->
+                <div class="bg-aegean-950 border border-gold-500/20 rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row gap-6 items-start hover:border-gold-500/50 transition-all">
+                    <div class="w-16 h-16 shrink-0 rounded-2xl bg-gold-500/10 border border-gold-500/30 flex flex-col items-center justify-center text-gold-400 font-epic">
+                        <span class="text-xs">CANTOS</span>
+                        <span class="text-lg font-bold">I - IV</span>
+                    </div>
+                    <div>
+                        <h3 class="font-epic text-xl sm:text-2xl font-bold text-white mb-2">La Telemaquia</h3>
+                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                            Han pasado veinte años desde que Odiseo partió a Troya. En Ítaca, decenas de pretendientes devoran sus bienes buscando desposar a Penélope. Guiado por la diosa Atenea, el joven Telémaco emprende un viaje hacia Pilos y Esparta para buscar noticias sobre el destino de su padre y madurar como heredero.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Bloque 2 -->
+                <div class="bg-aegean-950 border border-gold-500/20 rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row gap-6 items-start hover:border-gold-500/50 transition-all">
+                    <div class="w-16 h-16 shrink-0 rounded-2xl bg-gold-500/10 border border-gold-500/30 flex flex-col items-center justify-center text-gold-400 font-epic">
+                        <span class="text-xs">CANTOS</span>
+                        <span class="text-lg font-bold">V - XII</span>
+                    </div>
+                    <div>
+                        <h3 class="font-epic text-xl sm:text-2xl font-bold text-white mb-2">El Regreso de Odiseo (Apólogos)</h3>
+                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                            Liberado de la isla de la ninfa Calipso por orden de Zeus, Odiseo naufraga y llega a la corte de los feacios. Durante un banquete, relata en primera persona sus increíbles desventuras: los lotófagos, el cíclope Polifemo, la hechicera Circe, el descenso al Hades, las sirenas y los monstruos Escila y Caribdis.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Bloque 3 -->
+                <div class="bg-aegean-950 border border-gold-500/20 rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row gap-6 items-start hover:border-gold-500/50 transition-all">
+                    <div class="w-16 h-16 shrink-0 rounded-2xl bg-gold-500/10 border border-gold-500/30 flex flex-col items-center justify-center text-gold-400 font-epic">
+                        <span class="text-xs">CANTOS</span>
+                        <span class="text-lg font-bold">XIII - XXIV</span>
+                    </div>
+                    <div>
+                        <h3 class="font-epic text-xl sm:text-2xl font-bold text-white mb-2">La Venganza en Ítaca</h3>
+                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                            Los feacios llevan a Odiseo dormido hasta las playas de Ítaca. Disfrazado de mendigo por Atenea, evalúa la lealtad de sus siervos, se reencuentra con Telémaco y supera la prueba del arco propuesta por Penélope. Con astucia y furia, ejecuta a los pretendientes y recupera su trono y su familia.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-aegean-950 border-t border-gold-500/20 py-12 text-center">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-center gap-2 text-gold-500 font-epic text-lg font-bold mb-4">
+                <i class="fa-solid fa-ship"></i> LA ODISEA
+            </div>
+            <p class="text-slate-500 text-sm max-w-md mx-auto mb-6">
+                "Guarda en tu mente a Ítaca. Llegar allí es tu destino. Mas no apresures nunca el viaje." — C. P. Cavafis
+            </p>
+            <div class="text-xs text-slate-600">
+                Edición Digital Interactiva • Literatura Clásica Universal
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lógica Interactiva en JavaScript -->
+    <script>
+        // Datos de las etapas del viaje
+        const stages = [
+            {
+                id: 0,
+                num: "ETAPA 1",
+                canto: "Canto IX",
+                title: "Troya e Ismaro",
+                subtitle: "El inicio del retorno y los Cícones",
+                desc: "Tras destruir Troya mediante el caballo de madera, Odiseo parte con doce naves. En Ismaro saquean la ciudad de los cícones, pero la demora de sus hombres permite un contraataque que cuesta la vida a varios compañeros.",
+                danger: "Guerreros Cícones",
+                x: 635, y: 160
+            },
+            {
+                id: 1,
+                num: "ETAPA 2",
+                canto: "Canto IX",
+                title: "Los Lotófagos",
+                subtitle: "La flor del olvido",
+                desc: "Una tormenta desvía la flota hacia las costas del norte de África. Allí habitan los lotófagos, quienes ofrecen la flor del loto a los exploradores, haciéndoles perder todo deseo de regresar a su patria.",
+                danger: "Amnesia eterna",
+                x: 420, y: 350
+            },
+            {
+                id: 2,
+                num: "ETAPA 3",
+                canto: "Canto IX",
+                title: "Isla de los Cíclopes",
+                subtitle: "La ira de Poseidón",
+                desc: "Atrapados en la cueva del gigante Polifemo, Odiseo lo embriaga y le clava una estaca ardiente en su único ojo, presentándose como 'Nadie'. Al huir, revela su verdadero nombre, ganándose la maldición del dios del mar.",
+                danger: "Polifemo",
+                x: 320, y: 270
+            },
+            {
+                id: 3,
+                num: "ETAPA 4",
+                canto: "Canto X",
+                title: "Eolia y los Lestrigones",
+                subtitle: "Los vientos desatados",
+                desc: "El dios Eolo entrega a Odiseo un odre con los vientos adversos. Casi a la vista de Ítaca, su tripulación abre el saco creyendo que contiene oro, desatando un huracán que los arroja ante los gigantes caníbales lestrigones.",
+                danger: "Gigantes Lestrigones",
+                x: 220, y: 130
+            },
+            {
+                id: 4,
+                num: "ETAPA 5",
+                canto: "Cantos X - XI",
+                title: "Eea y el Inframundo",
+                subtitle: "La hechicera Circe y Tiresias",
+                desc: "En la isla de Eea, la diosa Circe convierte a los hombres en cerdos. Con ayuda de Hermes, Odiseo la somete y permanece un año allí. Luego desciende al Hades para consultar el espíritu del adivino Tiresias.",
+                danger: "Hechicería y el Hades",
+                x: 280, y: 185
+            },
+            {
+                id: 5,
+                num: "ETAPA 6",
+                canto: "Canto XII",
+                title: "Sirenas, Escila y Caribdis",
+                subtitle: "El estrecho de la muerte",
+                desc: "Atado al mástil con cera en los oídos de sus marineros, Odiseo escucha el canto mortal de las sirenas. Luego debe elegir entre el remolino Caribdis o el monstruo de seis cabezas Escila, perdiendo seis hombres.",
+                danger: "Monstruos Marinos",
+                x: 355, y: 245
+            },
+            {
+                id: 6,
+                num: "ETAPA 7",
+                canto: "Cantos V - VII",
+                title: "Ogigia y Esqueria",
+                subtitle: "El cautiverio de Calipso y los Feacios",
+                desc: "Tras perder su última nave por comer las vacas sagradas del Sol, Odiseo pasa siete años retenido por la ninfa Calipso. Liberado, llega a Esqueria, donde la princesa Nausícaa y el rey Alcínoo lo ayudan a volver.",
+                danger: "Olvido inmortal",
+                x: 150, y: 240
+            },
+            {
+                id: 7,
+                num: "ETAPA 8",
+                canto: "Cantos XIII - XXIV",
+                title: "Ítaca",
+                subtitle: "El hogar recuperado",
+                desc: "Después de veinte años de ausencia, Odiseo pisa su reino. Con astucia, supera la prueba del arco, derrota a los 108 pretendientes junto a Telémaco y demuestra su identidad a Penélope mediante el secreto de su lecho nupcial.",
+                danger: "Los Pretendientes",
+                x: 495, y: 235
+            }
+        ];
+
+        // Datos de Personajes
+        const characters = [
+            {
+                name: "Odiseo (Ulises)",
+                role: "Rey de Ítaca",
+                category: "mortal",
+                icon: "fa-crown",
+                desc: "Héroe célebre no por su fuerza bruta, sino por su inteligencia, elocuencia y capacidad de supervivencia ante cualquier adversidad."
+            },
+            {
+                name: "Penélope",
+                role: "Reina de Ítaca",
+                category: "mortal",
+                icon: "fa-chess-queen",
+                desc: "Símbolo de fidelidad e ingenio. Engaña durante años a los pretendientes tejiendo de día y destejiendo de noche el sudario de Laertes."
+            },
+            {
+                name: "Atenea",
+                role: "Diosa de la Sabiduría",
+                category: "deidad",
+                icon: "fa-shield-halved",
+                desc: "Protectora incansable de Odiseo y Telémaco. Intercede ante Zeus para liberar al héroe y lo guía en su venganza final."
+            },
+            {
+                name: "Poseidón",
+                role: "Dios de los Mares",
+                category: "deidad",
+                icon: "fa-water",
+                desc: "Principal antagonista divino. Persigue a Odiseo con tempestades y naufragios tras el cegamiento de su hijo Polifemo."
+            },
+            {
+                name: "Telémaco",
+                role: "Príncipe de Ítaca",
+                category: "mortal",
+                icon: "fa-compass",
+                desc: "Hijo de Odiseo y Penélope. Pasa de ser un joven inseguro a convertirse en un guerrero digno que lucha codo a codo con su padre."
+            },
+            {
+                name: "Polifemo",
+                role: "Cíclope",
+                category: "criatura",
+                icon: "fa-eye",
+                desc: "Gigante de un solo ojo y pastor salvaje que devora a varios compañeros de Odiseo antes de ser engañado y cegado."
+            },
+            {
+                name: "Circe",
+                role: "Hechicera de Eea",
+                category: "deidad",
+                icon: "fa-wand-sparkles",
+                desc: "Diosa menor experta en pócimas. Tras intentar hechizar a Odiseo, se convierte en su aliada y lo aconseja para cruzar el Inframundo."
+            },
+            {
+                name: "Las Sirenas",
+                role: "Ninfas Marinas",
+                category: "criatura",
+                icon: "fa-music",
+                desc: "Seres míticos cuyo canto hipnótico promete conocimiento absoluto, atrayendo a los marineros hacia los arrecifes mortales."
+            }
+        ];
+
+        let currentStageIndex = 0;
+
+        // Inicializar Mapa y Etapas
+        function initMap() {
+            const mapNodes = document.getElementById('map-nodes');
+            const stageButtons = document.getElementById('stage-buttons');
+
+            mapNodes.innerHTML = '';
+            stageButtons.innerHTML = '';
+
+            stages.forEach((stage, index) => {
+                // Crear nodo en SVG
+                const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+                g.setAttribute("class", "cursor-pointer transition-transform hover:scale-125");
+                g.onclick = () => selectStage(index);
+
+                // Halo pulsante para el nodo activo
+                const pulse = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+                pulse.setAttribute("cx", stage.x);
+                pulse.setAttribute("cy", stage.y);
+                pulse.setAttribute("r", index === currentStageIndex ? "14" : "0");
+                pulse.setAttribute("fill", "rgba(212, 175, 55, 0.3)");
+                pulse.setAttribute("id", `pulse-${index}`);
+
+                // Punto principal
+                const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+                circle.setAttribute("cx", stage.x);
+                circle.setAttribute("cy", stage.y);
+                circle.setAttribute("r", index === currentStageIndex ? "7" : "5");
+                circle.setAttribute("fill", index === currentStageIndex ? "#f3d06b" : "#d4af37");
+                circle.setAttribute("stroke", "#040d1a");
+                circle.setAttribute("stroke-width", "2");
+                circle.setAttribute("id", `node-${index}`);
+
+                // Número de etapa
+                const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
+                text.setAttribute("x", stage.x);
+                text.setAttribute("y", stage.y - 12);
+                text.setAttribute("text-anchor", "middle");
+                text.setAttribute("fill", index === currentStageIndex ? "#ffffff" : "#94a3b8");
+                text.setAttribute("font-size", "11");
+                text.setAttribute("font-family", "Cinzel");
+                text.setAttribute("font-weight", "bold");
+                text.setAttribute("id", `label-${index}`);
+                text.textContent = `${index + 1}. ${stage.title.split(' ')[0]}`;
+
+                g.appendChild(pulse);
+                g.appendChild(circle);
+                g.appendChild(text);
+                mapNodes.appendChild(g);
+
+                // Crear botón píldora
+                const btn = document.createElement('button');
+                btn.textContent = `${index + 1}. ${stage.title}`;
+                btn.className = `px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
+                    index === currentStageIndex 
+                    ? 'bg-gold-500 text-aegean-950 font-bold shadow-md' 
+                    : 'bg-aegean-950 text-slate-400 border border-slate-800 hover:border-gold-500/50'
+                }`;
+                btn.onclick = () => selectStage(index);
+                stageButtons.appendChild(btn);
+            });
+        }
+
+        function selectStage(index) {
+            currentStageIndex = index;
+            const stage = stages[index];
+
+            // Actualizar tarjeta de información
+            document.getElementById('stage-number').textContent = stage.num;
+            document.getElementById('stage-canto').textContent = stage.canto;
+            document.getElementById('stage-title').textContent = stage.title;
+            document.getElementById('stage-subtitle').textContent = stage.subtitle;
+            document.getElementById('stage-desc').textContent = stage.desc;
+            document.getElementById('stage-danger').textContent = stage.danger;
+
+            // Re-renderizar estado visual de mapa y botones
+            initMap();
+        }
+
+        // Navegación Prev / Next en etapas
+        document.getElementById('prev-stage').addEventListener('click', () => {
+            const newIndex = (currentStageIndex - 1 + stages.length) % stages.length;
+            selectStage(newIndex);
+        });
+
+        document.getElementById('next-stage').addEventListener('click', () => {
+            const newIndex = (currentStageIndex + 1) % stages.length;
+            selectStage(newIndex);
+        });
+
+        // Renderizar Personajes
+        function renderCharacters(filter = 'all') {
+            const grid = document.getElementById('characters-grid');
+            grid.innerHTML = '';
+
+            const filtered = filter === 'all' 
+                ? characters 
+                : characters.filter(c => c.category === filter);
+
+            filtered.forEach(char => {
+                const badgeColors = {
+                    mortal: 'bg-blue-500/10 text-blue-400 border-blue-500/30',
+                    deidad: 'bg-gold-500/10 text-gold-400 border-gold-500/30',
+                    criatura: 'bg-red-500/10 text-red-400 border-red-500/30'
+                };
+
+                const card = document.createElement('div');
+                card.className = "bg-aegean-900/70 border border-gold-500/20 rounded-2xl p-6 flex flex-col justify-between hover:border-gold-500/60 hover:-translate-y-1 transition-all duration-300";
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-aegean-950 border border-gold-500/30 flex items-center justify-center text-gold-400 text-xl">
+                                <i class="fa-solid ${char.icon}"></i>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-md text-[10px] font-epic uppercase tracking-wider border ${badgeColors[char.category]}">
+                                ${char.category}
+                            </span>
+                        </div>
+                        <h3 class="font-epic text-xl font-bold text-white mb-1">${char.name}</h3>
+                        <p class="text-gold-400 text-xs font-medium mb-3">${char.role}</p>
+                        <p class="text-slate-400 text-sm leading-relaxed">${char.desc}</p>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Filtros de personajes
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('bg-gold-500', 'text-aegean-950');
+                    b.classList.add('bg-aegean-900', 'text-slate-300', 'border', 'border-slate-700');
+                });
+                e.target.classList.remove('bg-aegean-900', 'text-slate-300', 'border', 'border-slate-700');
+                e.target.classList.add('bg-gold-500', 'text-aegean-950');
+                
+                renderCharacters(e.target.dataset.filter);
+            });
+        });
+
+        // Menú Móvil
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Cerrar menú móvil al hacer clic en un enlace
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Inicialización al cargar
+        window.addEventListener('DOMContentLoaded', () => {
+            initMap();
+            renderCharacters();
+        });
+    </script>
+</body>
+</html>
